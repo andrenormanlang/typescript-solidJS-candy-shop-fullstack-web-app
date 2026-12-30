@@ -1,9 +1,8 @@
-import type { APIEvent } from "@solidjs/start/server";
-import prisma from "../../lib/prisma";
+import prisma, { withDatabase } from "../../lib/prisma";
 import { json } from "@solidjs/router";
 
 // Get all products
-export async function GET(event: APIEvent) {
+export const GET = withDatabase(async (event) => {
   try {
     const products = await prisma.product.findMany();
     return json({ status: "success", data: products });
@@ -11,4 +10,4 @@ export async function GET(event: APIEvent) {
     console.error("Error fetching products", error);
     return json({ status: "error", message: "Something went wrong" }, { status: 500 });
   }
-}
+});

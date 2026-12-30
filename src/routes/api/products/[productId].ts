@@ -1,10 +1,9 @@
-import type { APIEvent } from "@solidjs/start/server";
-import prisma from "../../../lib/prisma";
+import prisma, { withDatabase } from "../../../lib/prisma";
 import { json } from "@solidjs/router";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 
 // Get a single product
-export async function GET(event: APIEvent) {
+export const GET = withDatabase(async (event) => {
   const { params } = event;
   const productId = Number(params.productId);
   try {
@@ -16,10 +15,10 @@ export async function GET(event: APIEvent) {
     console.error(`Error finding product with id ${productId}`, error);
     return json({ status: "error", message: "Product not found" }, { status: 404 });
   }
-}
+});
 
 // Update the stock of a product. Anyone can call this, so nothing else can be changed.
-export async function PUT(event: APIEvent) {
+export const PUT = withDatabase(async (event) => {
   const { params } = event;
   const productId = Number(params.productId);
   const data = await event.request.json();
@@ -39,4 +38,4 @@ export async function PUT(event: APIEvent) {
     }
     return json({ status: "error", message: "Something went wrong" }, { status: 500 });
   }
-}
+});

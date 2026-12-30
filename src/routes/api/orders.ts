@@ -1,9 +1,8 @@
-import type { APIEvent } from "@solidjs/start/server";
-import prisma from "../../lib/prisma";
+import prisma, { withDatabase } from "../../lib/prisma";
 import { json } from "@solidjs/router";
 
 // Create a new order
-export async function POST(event: APIEvent) {
+export const POST = withDatabase(async (event) => {
   const data = await event.request.json();
   try {
     const order = await prisma.order.create({
@@ -27,5 +26,5 @@ export async function POST(event: APIEvent) {
     console.error("Error creating order", error);
     return json({ status: "error", message: "Something went wrong" }, { status: 500 });
   }
-}
+});
 

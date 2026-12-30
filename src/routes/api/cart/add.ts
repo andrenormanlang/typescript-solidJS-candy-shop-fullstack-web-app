@@ -1,8 +1,7 @@
-import type { APIEvent } from "@solidjs/start/server";
-import prisma from "../../../lib/prisma";
+import prisma, { withDatabase } from "../../../lib/prisma";
 import { json } from "@solidjs/router";
 
-export async function POST(event: APIEvent) {
+export const POST = withDatabase(async (event) => {
   try {
     const data = await event.request.json();
     const { product_id, quantity } = data;
@@ -42,4 +41,4 @@ export async function POST(event: APIEvent) {
     console.error("Error adding to cart", error);
     return json({ status: "error", message: "Something went wrong" }, { status: 500 });
   }
-}
+});

@@ -1,8 +1,7 @@
-import type { APIEvent } from "@solidjs/start/server";
-import prisma from "../../../lib/prisma";
+import prisma, { withDatabase } from "../../../lib/prisma";
 import { json } from "@solidjs/router";
 
-export async function PUT(event: APIEvent) {
+export const PUT = withDatabase(async (event) => {
   let id: number | undefined; // Declare the id variable outside the try block
 
   try {
@@ -55,4 +54,4 @@ export async function PUT(event: APIEvent) {
     console.error(`Error updating cart item with id ${id}`, error);
     return json({ status: "error", message: "Something went wrong" }, { status: 500 });
   }
-}
+});

@@ -1,11 +1,8 @@
-import { PrismaClient } from "@prisma/client";
+import prisma, { withDatabase } from "../../../lib/prisma";
 import { v4 as uuidv4 } from "uuid";
-import type { APIEvent } from "@solidjs/start/server";
 import { json } from "@solidjs/router";
 
-const prisma = new PrismaClient();
-
-export async function POST(event: APIEvent) {
+export const POST = withDatabase(async (event) => {
   try {
     const data = await event.request.json();
 
@@ -74,7 +71,5 @@ export async function POST(event: APIEvent) {
   } catch (error) {
     console.error("Error creating order", error);
     return json({ status: "error", message: error.message }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
-}
+});

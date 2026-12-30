@@ -1,9 +1,8 @@
-import type { APIEvent } from "@solidjs/start/server";
-import prisma from "../../../lib/prisma";
+import prisma, { withDatabase } from "../../../lib/prisma";
 import { json } from "@solidjs/router";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 
-export async function DELETE(event: APIEvent) {
+export const DELETE = withDatabase(async (event) => {
   const data = await event.request.json();
   const { id } = data;
 
@@ -34,4 +33,4 @@ export async function DELETE(event: APIEvent) {
     console.error("Error removing cart item", error);
     return json({ status: "error", message: "Something went wrong" }, { status: 500 });
   }
-}
+});
