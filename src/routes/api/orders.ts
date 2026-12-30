@@ -2,19 +2,6 @@ import type { APIEvent } from "@solidjs/start/server";
 import prisma from "../../lib/prisma";
 import { json } from "@solidjs/router";
 
-// Get all orders
-export async function GET(event: APIEvent) {
-  try {
-    const orders = await prisma.order.findMany({
-      include: { items: true }, // Include order items if necessary
-    });
-    return json({ status: "success", data: orders });
-  } catch (error) {
-    console.error("Error fetching orders", error);
-    return json({ status: "error", message: "Something went wrong" }, { status: 500 });
-  }
-}
-
 // Create a new order
 export async function POST(event: APIEvent) {
   const data = await event.request.json();

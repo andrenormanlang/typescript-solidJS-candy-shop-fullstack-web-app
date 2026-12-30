@@ -24,3 +24,7 @@ gitignore
 # System Files
 .DS_Store
 Thumbs.db
+
+# Database passwords
+.env
+.env.local
